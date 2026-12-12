@@ -5,6 +5,7 @@ import SmoothScroll from "@/components/smooth-scroll";
 import { cn } from "@/lib/utils";
 import ProjectsSection from "@/components/sections/projects";
 import QuoteEstimator from "@/components/sections/quote-estimator";
+import FAQ from "@/components/sections/faq";
 import CarePlans from "@/components/sections/care-plans";
 import HowIWork from "@/components/sections/how-i-work";
 import { Reels } from "@/components/works/reels";
@@ -28,6 +29,7 @@ function MainPage() {
           <HowIWork />
           <QuoteEstimator />
           <CarePlans />
+          <FAQ />
           <ContactSection />
         </main>
       </SmoothScroll>

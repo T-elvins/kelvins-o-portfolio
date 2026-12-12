@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { config } from "@/data/config";
+import CurrencySelect from "@/components/currency-select";
 import { cn } from "@/lib/utils";
 
 const TYPES = ["Business website", "Online store", "Booking website", "Mobile app", "Marketplace or fintech"];
@@ -19,7 +20,7 @@ export default function QuoteEstimator() {
   const message = `Hi Kelvins, I need: ${TYPES[type]}. Features: ${extras.join(", ") || "not sure yet"}. My budget: ${budget}.`;
 
   return (
-    <section id="quote" className="relative z-[1] max-w-4xl mx-auto px-4 py-20">
+    <section id="quote" className="relative z-[1] max-w-4xl mx-auto px-4 py-16 md:py-20 scroll-mt-20">
       <h2 className="text-3xl md:text-5xl font-bold mb-8">Get a quote</h2>
       <h3 className="font-bold mb-3">What do you need?</h3>
       <div className="flex flex-wrap gap-2 mb-8">
@@ -37,11 +38,11 @@ export default function QuoteEstimator() {
         })}
       </div>
       <div className="rounded-2xl border border-border bg-card p-6">
-        <div className="grid grid-cols-3 gap-3 mb-5">
+        <div className="grid grid sm:grid-cols-3 gap-3 mb-5">
           <label>Currency
-            <input value={currency} onChange={(e) => setCurrency(e.target.value)} placeholder="KES, USD, EUR" className={field} />
+            <CurrencySelect value={currency} onChange={setCurrency} className={field} />
           </label>
-          <label className="col-span-2">Your budget
+          <label className="sm:col-span-2">Your budget
             <input value={price} onChange={(e) => setPrice(e.target.value)} inputMode="decimal" placeholder="Amount" className={field} />
           </label>
         </div>

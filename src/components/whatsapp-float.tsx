@@ -18,7 +18,7 @@ const WhatsAppFloat = () => {
   )}`;
 
   return (
-    <div className="fixed bottom-5 right-5 z-[9998] flex flex-col items-end gap-3">
+    <div className="fixed bottom-5 right-5 z-[9998] hidden md:flex flex-col items-end gap-3">
       <AnimatePresence>
         {open && (
           <motion.div

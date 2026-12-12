@@ -1,7 +1,7 @@
 const STEPS = [
-  ["Talk", "You tell me what you need. I reply with a clear scope and a fixed quote."],
-  ["Build", "Work is split into milestones, with milestone payments, so you see progress."],
-  ["Launch", "We test together, then your site or app goes live."],
+  ["Talk", "You tell me what you need and your budget. I reply with a quote."],
+  ["Build", "I design and build it, and you can follow the progress with me on WhatsApp."],
+  ["Launch", "Your site or app goes live, and I can look after it with a care plan."],
 ];
 
 export default function HowIWork() {

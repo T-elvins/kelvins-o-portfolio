@@ -53,7 +53,14 @@ export default function WorkDetail({ id }: { id: string }) {
             </Link>
           )}
 
-          <WorkPreview project={project} sizes="(min-width:896px) 896px, 100vw" className="mt-10 shadow-xl" />
+          {project.video ? (
+            <video src={project.video} poster={project.src} controls playsInline preload="metadata" className="mt-10 w-full max-h-[75dvh] rounded-xl bg-black object-contain shadow-xl" />
+          ) : (
+            <WorkPreview project={project} sizes="(min-width:896px) 896px, 100vw" className="mt-10 shadow-xl" />
+          )}
+          {project.screenshots.map((s) => (
+            <img key={s} src={s} alt="" loading="lazy" className="mt-6 w-full rounded-xl border border-border" />
+          ))}
 
           <div className="mt-12 flex flex-col sm:flex-row sm:justify-evenly gap-6">
             {project.skills.frontend?.length > 0 && (

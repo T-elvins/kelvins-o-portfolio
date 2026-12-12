@@ -45,8 +45,9 @@ export default function Loader() {
               transition={{ ease: "easeOut" }}
             />
           </div>
+          <p className="font-bold text-xl tracking-tight">Kelvins Ontiri</p>
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/50">
-            Loading portfolio
+            Websites &amp; apps · built worldwide
           </p>
         </div>
       </motion.div>

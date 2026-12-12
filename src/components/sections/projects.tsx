@@ -22,9 +22,7 @@ const ProjectsSection = () => {
         </h2>
       </Link>
       <p className="text-center text-muted-foreground font-mono max-w-2xl mx-auto mb-14">
-        {featured.length} projects that show what I build: online stores, a car
-        marketplace, logistics websites and a mobile app.
-        Tap any card to read how it works.
+        {featured.length} of my recent sites: real estate, e-commerce, product showcases and animated shops. Tap any card to see it.
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
@@ -42,7 +40,7 @@ const ProjectsSection = () => {
           <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
         </Link>
         <p className="text-xs font-mono text-muted-foreground">
-          Filter by websites or mobile apps on the works page.
+          Search any site by name on the works page.
         </p>
       </div>
     </section>

@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, FolderOpen, MessageCircle, Share2, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, ExternalLink, FolderOpen, MessageCircle, Share2, Volume2, VolumeX } from "lucide-react";
 import { reels } from "@/data/reels";
 import { config } from "@/data/config";
 
@@ -75,6 +75,11 @@ export default function ReelsPage() {
                 <button onClick={() => share(r.id)} aria-label="Share this reel" className={btn}>
                   <Share2 />
                 </button>
+                {r.live && (
+                  <a href={r.live} target="_blank" rel="noopener noreferrer" aria-label="Visit live site" className={btn}>
+                    <ExternalLink />
+                  </a>
+                )}
                 {r.project && (
                   <Link href={`/works/${r.project}`} aria-label="View project" className={btn}>
                     <FolderOpen />

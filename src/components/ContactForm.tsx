@@ -5,6 +5,7 @@ import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import { useToast } from "./ui/use-toast";
 import { Loader2, Send, CheckCircle2 } from "lucide-react";
+import CurrencySelect from "@/components/currency-select";
 import { cn } from "@/lib/utils";
 import { track } from "@/lib/track";
 
@@ -23,6 +24,7 @@ const ContactForm = () => {
   const [email, setEmail] = useState("");
   const [projectType, setProjectType] = useState(PROJECT_TYPES[0]);
   const [budget, setBudget] = useState("");
+  const [currency, setCurrency] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success">(
     "idle"
@@ -40,7 +42,7 @@ const ContactForm = () => {
     }
 
     setStatus("loading");
-    const fullMessage = `Project type: ${projectType}\nBudget: ${budget || "not sure yet"}\n\n${message}`;
+    const fullMessage = `Project type: ${projectType}\nBudget: ${budget ? `${currency} ${budget}`.trim() : "not sure yet"}\n\n${message}`;
 
     try {
       const res = await fetch("/api/send", {
@@ -59,6 +61,7 @@ const ContactForm = () => {
       setMessage("");
       setProjectType(PROJECT_TYPES[0]);
       setBudget("");
+      setCurrency("");
     } catch (err) {
       setStatus("idle");
       toast({ description: "Something went wrong. Please email me directly instead." });
@@ -88,7 +91,7 @@ const ContactForm = () => {
           <Label htmlFor="fullName">Full name</Label>
           <Input
             id="fullName"
-            placeholder="Jane Doe"
+            placeholder="Your full name"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             required
@@ -128,12 +131,10 @@ const ContactForm = () => {
         </div>
         <div className="space-y-2">
           <Label htmlFor="budget">Your budget</Label>
-          <Input
-            id="budget"
-            placeholder="Currency and amount, e.g. KES 50,000"
-            value={budget}
-            onChange={(e) => setBudget(e.target.value)}
-          />
+          <div className="flex flex-col sm:flex-row gap-2">
+            <CurrencySelect value={currency} onChange={setCurrency} className="h-9 rounded-md border border-input bg-background px-2 text-sm sm:w-56" />
+            <Input id="budget" inputMode="decimal" placeholder="Amount" value={budget} onChange={(e) => setBudget(e.target.value)} />
+          </div>
         </div>
       </div>
 

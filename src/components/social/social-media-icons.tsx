@@ -5,10 +5,8 @@ import React, { useRef } from "react";
 import { Button } from "../ui/button";
 import {
   SiGithub,
-  SiInstagram,
   SiLinkedin,
   SiTwitter,
-  SiTiktok,
 } from "react-icons/si";
 import { config } from "@/data/config";
 import Link from "next/link";
@@ -28,21 +26,6 @@ const BUTTONS = [
     name: "Twitter",
     href: config.social.twitter,
     icon: <SiTwitter size={"24"} color={"#fff"} />,
-  },
-  {
-    name: "Instagram (telvins.l)",
-    href: "https://www.instagram.com/reel/C4-ZseMtV6D/?hl=en",
-    icon: <SiInstagram size={"24"} color={"#fff"} />,
-  },
-  {
-    name: "TikTok (Fun)",
-    href: "https://www.tiktok.com/@telvins.l",
-    icon: <SiTiktok size={"24"} color={"#fff"} />,
-  },
-  {
-    name: "TikTok (Projects)",
-    href: "https://www.tiktok.com/@website.app.developer",
-    icon: <SiTiktok size={"24"} color={"#fff"} />,
   },
 ];
 

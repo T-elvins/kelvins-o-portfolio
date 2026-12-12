@@ -12,7 +12,10 @@ import ContactTracker from "@/components/contact-tracker";
 import Script from "next/script";
 import Preloader from "@/components/preloader";
 import { config } from "@/data/config";
+import MobileTabBar from "@/components/mobile-tab-bar";
 import WhatsAppFloat from "@/components/whatsapp-float";
+
+export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export const metadata: Metadata = {
   title: config.title,
@@ -84,6 +87,7 @@ export default function RootLayout({
               <Footer />
             </TooltipProvider>
             <WhatsAppFloat />
+            <MobileTabBar />
             <Toaster />
           </Preloader>
         </ThemeProvider>
