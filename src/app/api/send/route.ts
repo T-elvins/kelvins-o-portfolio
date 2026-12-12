@@ -2,7 +2,7 @@ import { EmailTemplate } from "@/components/email-template";
 import { Resend } from "resend";
 import { z } from "zod";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+export const dynamic = "force-dynamic";
 
 const EmailSchema = z.object({
   fullName: z.string().min(2, "Full name is invalid!"),
@@ -19,8 +19,8 @@ export async function POST(req: Request) {
       );
     }
 
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const body = await req.json();
-    console.log("Incoming Request:", body);
 
     const result = EmailSchema.safeParse(body);
 
