@@ -14,7 +14,7 @@ export default function CurrencySelect({ value, onChange, className }: { value: 
     } catch {}
   }, []);
   return (
-    <select aria-label="Currency" value={value} onChange={(e) => onChange(e.target.value)} className={className}>
+    <select aria-label="Currency" value={value} onChange={(e) => onChange(e.target.value)} className={`${className ?? ""} w-full max-w-full min-w-0 truncate`}>
       <option value="">Select currency</option>
       {list.map(([c, n]) => (
         <option key={c} value={c}>{c === n ? c : `${c} – ${n}`}</option>

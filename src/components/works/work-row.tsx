@@ -26,15 +26,15 @@ export function WorkRow({ project, number }: { project: Project; number: number 
         className="group relative block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
         style={{ ["--accent" as string]: accent } as CSSProperties}
       >
-        <article className="grid gap-6 lg:gap-10 lg:grid-cols-12 items-center rounded-2xl border border-border bg-card/60 p-4 md:p-6 transition-colors duration-300 group-hover:bg-card">
-          <div className={cn("lg:col-span-7", flip && "lg:order-2")}>
+        <article className="grid grid-cols-1 gap-6 lg:gap-10 lg:grid-cols-12 items-center rounded-2xl border border-border bg-card/60 p-4 md:p-6 transition-colors duration-300 group-hover:bg-card">
+          <div className={cn("min-w-0 lg:col-span-7", flip && "lg:order-2")}>
             <WorkPreview
               project={project}
               sizes="(min-width:1024px) 640px, 100vw"
               className="shadow-lg group-hover:shadow-xl transition-shadow"
             />
           </div>
-          <div className={cn("lg:col-span-5", flip && "lg:order-1")}>
+          <div className={cn("min-w-0 lg:col-span-5", flip && "lg:order-1")}>
             <div className="flex flex-wrap items-center gap-3 mb-4">
               <span className="font-mono text-sm px-2 py-0.5 rounded-md text-black" style={{ background: accent }}>
                 {String(number).padStart(2, "0")}

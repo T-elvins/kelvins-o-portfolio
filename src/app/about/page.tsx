@@ -280,9 +280,9 @@ function Page() {
           </div>
         </aside>
 
-        <main className="basis-3/4 w-[500px]">
+        <main className="basis-3/4 w-full min-w-0 lg:w-[500px]">
           <div
-            className="p-10 border-[.5px] rounded-md border-zinc-600"
+            className="p-5 sm:p-10 border-[.5px] rounded-md border-zinc-600"
             style={{ backdropFilter: "blur(2px)" }}
           >
             <h1 className="text-3xl mb-10 lg:mb-20">About Me</h1>

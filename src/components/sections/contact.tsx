@@ -94,7 +94,7 @@ const ContactSection = () => {
         </div>
 
         {/* Contact form */}
-        <Card className="lg:col-span-3 bg-white/70 dark:bg-black/70 backdrop-blur-sm rounded-xl">
+        <Card className="min-w-0 lg:col-span-3 bg-white/70 dark:bg-black/70 backdrop-blur-sm rounded-xl">
           <CardHeader>
             <CardTitle className="text-3xl">Start a Project</CardTitle>
             <CardDescription>

@@ -132,7 +132,7 @@ const ContactForm = () => {
         <div className="space-y-2">
           <Label htmlFor="budget">Your budget</Label>
           <div className="flex flex-col sm:flex-row gap-2">
-            <CurrencySelect value={currency} onChange={setCurrency} className="h-9 rounded-md border border-input bg-background px-2 text-sm sm:w-56" />
+            <CurrencySelect value={currency} onChange={setCurrency} className="h-9 rounded-md border border-input bg-background px-2 text-sm sm:w-56 sm:shrink-0" />
             <Input id="budget" inputMode="decimal" placeholder="Amount" value={budget} onChange={(e) => setBudget(e.target.value)} />
           </div>
         </div>
